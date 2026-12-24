@@ -532,7 +532,12 @@ async def analyse_requirements(project_description: str) -> dict:
         raise ValueError("clarification_question_priorities must be a list.")
 
     if len(priorities) != len(result["clarification_questions"]):
+        print(
+    f"DEBUG: Questions={len(result['clarification_questions'])}, "
+    f"Priorities={len(priorities)}"
+)
         raise ValueError(
+            
             "Each clarification question must have exactly one priority."
         )
 
