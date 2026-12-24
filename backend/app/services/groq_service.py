@@ -401,7 +401,7 @@ Before returning the response, verify:
 
 
 
-async def analyse_requirements(project_description: str) -> dict:
+async def analyse_requirements(project_description: str, retry_count: int = 0) -> dict:
     if client is None:
         raise RuntimeError("Groq API key is not configured.")
 
@@ -429,7 +429,19 @@ async def analyse_requirements(project_description: str) -> dict:
                     "role": "user",
                     "content": project_description
                 }
-            ],
+            ] + (
+                [{
+                    "role": "user",
+                    "content": (
+                        "Your previous response omitted a required field. "
+                        "Regenerate the complete JSON response with all 8 required fields. "
+                        "Ensure every clarification question has exactly one priority."
+                        "Regenerate the complete JSON response. "
+                        "Include all 8 required fields and exactly "
+                        "one valid priority per clarification question."
+                    )
+                }] if retry_count > 0 else []
+            ),
 
             response_format={
                 "type": "json_object"
@@ -469,6 +481,36 @@ async def analyse_requirements(project_description: str) -> dict:
 
     if not isinstance(result, dict):
         raise ValueError("Groq response must be a JSON object.")
+
+    # Recover a single missing field
+    missing_fields = [
+        field for field in [
+            "project_overview",
+            "confirmed_requirements",
+            "unclear_requirements",
+            "missing_information",
+            "vague_expressions",
+            "clarification_questions",
+            "clarification_question_priorities",
+            "deliverables_checklist"
+        ]
+        if field not in result
+    ]
+
+    if len(missing_fields) == 1:
+        missing_field = missing_fields[0]
+
+        if retry_count >= 1:
+            raise ValueError(
+                f"AI repeatedly omitted required field: {missing_field}"
+            )
+
+        print(f"WARNING: AI omitted {missing_field}. Retrying...")
+
+        return await analyse_requirements(
+            project_description,
+            retry_count + 1
+        )
 
     required_fields = [
     "project_overview",
