@@ -3,7 +3,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.analyse import router as analyse_router
-
+from app.api.recommendations import router as recommendations_router
 
 app = FastAPI(
     title="BriefReady API",
@@ -28,6 +28,7 @@ app.add_middleware(
 
 
 app.include_router(analyse_router)
+app.include_router(recommendations_router)
 
 
 @app.get("/")

@@ -5,42 +5,18 @@ import {
     Sparkles,
     FileText,
     SearchCheck,
-    ClipboardCheck,
     ArrowRight,
     CheckCircle2,
     CircleHelp,
     AlertCircle,
     LayoutDashboard,
-    MessageSquareText,
-    Zap,
     ArrowUpRight,
     ShieldCheck,
     WandSparkles,
+    LayoutTemplate,
+    UserRoundSearch,
+    UserRoundPlus,
 } from "lucide-react";
-
-const features = [
-    {
-        icon: SearchCheck,
-        number: "01",
-        title: "Smart Requirement Analysis",
-        description:
-            "Let AI analyse your website idea and identify clear, unclear and missing requirements.",
-    },
-    {
-        icon: MessageSquareText,
-        number: "02",
-        title: "Intelligent Clarification",
-        description:
-            "Get relevant questions that help you communicate exactly what your website needs.",
-    },
-    {
-        icon: ClipboardCheck,
-        number: "03",
-        title: "Structured Project Briefs",
-        description:
-            "Turn your answers into an organised project brief with a clear deliverables checklist.",
-    },
-];
 
 const steps = [
     {
@@ -65,9 +41,43 @@ const steps = [
 
 export default function Home() {
 
-    const [selectedMode, setSelectedMode] = useState(
+        const [selectedMode, setSelectedMode] = useState(
         localStorage.getItem("briefready_mode") || "client"
     );
+
+    const features = [
+    {
+        icon: SearchCheck,
+        number: "01",
+        title: "AI Requirement Analysis",
+        description:
+            "Analyse website ideas, uncover missing details and create clear, structured project briefs.",
+            path: "/analyser",
+    },
+    {
+        icon: LayoutTemplate,
+        number: "02",
+        title: "Website Template Gallery",
+        description:
+            "Explore website designs, discover creative layouts and find inspiration for your next project.",
+            path: "/templates",
+    },
+    {
+        icon: selectedMode === "freelancer"
+        ? UserRoundPlus
+        : UserRoundSearch,
+        number: "03",
+        title:
+            selectedMode === "freelancer"
+                ? "Showcase Your Profile"
+                : "Find Your Designer",
+        description:
+            selectedMode === "freelancer"
+                ? "Publish your designer profile so clients can discover your skills and experience."
+                : "Explore designer profiles, discover their skills and privately contact the right talent.",
+                path: selectedMode === "freelancer" ? "/post-profile" : "/designers",
+    },
+];
 
     const handleModeChange = (mode) => {
         setSelectedMode(mode);
@@ -358,35 +368,36 @@ export default function Home() {
 
                     <div className="grid gap-6 md:grid-cols-3">
                         {features.map((feature) => {
-                            const Icon = feature.icon;
+    const Icon = feature.icon;
 
-                            return (
-                                <div
-                                    key={feature.title}
-                                    className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#101F35]/80 p-8 transition duration-300 hover:-translate-y-2 hover:border-cyan-400/30 hover:bg-[#142640]"
-                                >
-                                    <div className="absolute right-5 top-4 text-5xl font-bold text-white/[0.035]">
-                                        {feature.number}
-                                    </div>
+    return (
+        <Link
+            key={feature.title}
+            to={feature.path}
+            className="group relative block overflow-hidden rounded-2xl border border-white/[0.08] bg-[#101F35]/80 p-8 transition duration-300 hover:-translate-y-2 hover:border-cyan-400/30 hover:bg-[#142640]"
+        >
+            <div className="absolute right-5 top-4 text-5xl font-bold text-white/[0.035]">
+                {feature.number}
+            </div>
 
-                                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan-400/20 bg-cyan-400/[0.08] text-cyan-300 transition duration-300 group-hover:bg-cyan-400/15 group-hover:shadow-[0_0_25px_rgba(0,200,240,0.12)]">
-                                        <Icon size={26} />
-                                    </div>
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan-400/20 bg-cyan-400/[0.08] text-cyan-300 transition duration-300 group-hover:bg-cyan-400/15 group-hover:shadow-[0_0_25px_rgba(0,200,240,0.12)]">
+                <Icon size={26} />
+            </div>
 
-                                    <h3 className="mt-7 text-xl font-bold text-white">
-                                        {feature.title}
-                                    </h3>
+            <h3 className="mt-7 text-xl font-bold text-white">
+                {feature.title}
+            </h3>
 
-                                    <p className="mt-4 text-sm leading-7 text-[#A8B8CC]">
-                                        {feature.description}
-                                    </p>
+            <p className="mt-4 text-sm leading-7 text-[#A8B8CC]">
+                {feature.description}
+            </p>
 
-                                    <div className="mt-7 flex items-center gap-2 text-sm font-semibold text-cyan-400 opacity-80 transition group-hover:gap-3 group-hover:opacity-100">
-                                        Explore feature <ArrowRight size={16} />
-                                    </div>
-                                </div>
-                            );
-                        })}
+            <div className="mt-7 flex items-center gap-2 text-sm font-semibold text-cyan-400 opacity-80 transition group-hover:gap-3 group-hover:opacity-100">
+                Explore feature <ArrowRight size={16} />
+            </div>
+        </Link>
+    );
+})}
                     </div>
                 </div>
             </section>

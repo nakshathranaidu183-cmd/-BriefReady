@@ -2,9 +2,9 @@ import { motion } from "framer-motion";
 
 import {
   Sparkles,
-  FileText,
-  Brain,
-  Users,
+  BrainCircuit,
+  LayoutTemplate,
+  UsersRound,
   Target,
   Lightbulb,
   ArrowRight,
@@ -14,31 +14,30 @@ import { Link } from "react-router-dom";
 
 const features = [
   {
-    icon: Brain,
-    title: "AI-Powered Analysis",
+    icon: BrainCircuit,
+    title: "AI-Powered Analysis & Briefs",
     description:
-      "Turn simple website ideas into structured requirements using intelligent analysis.",
+      "Transform vague website ideas through AI-powered analysis, smart clarification questions and clear, structured final project briefs.",
   },
   {
-    icon: FileText,
-    title: "Clear Project Briefs",
+    icon: LayoutTemplate,
+    title: "Smart Website Templates",
     description:
-      "Organise your website goals, features, and requirements into a clear project brief.",
+      "Explore diverse website designs, discover creative layouts and find inspiration for your website's structure, style and features.",
   },
   {
     icon: Lightbulb,
     title: "Smart Recommendations",
     description:
-      "Identify missing details and discover useful suggestions for your website project.",
+      "Discover useful website features and suggestions tailored to your project, helping you explore possibilities beyond your initial ideas.",
   },
   {
-    icon: Users,
-    title: "Designer Discovery",
+    icon: UsersRound,
+    title: "Designer Profiles & Discovery",
     description:
-      "Explore the platform's designer discovery experience as it develops.",
+      "Designers can publish profiles to showcase their skills, while clients can discover talent, explore portfolios and connect directly.",
   },
 ];
-
 const steps = [
   {
     number: "01",

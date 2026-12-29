@@ -51,6 +51,7 @@ export default function Analyser() {
     const [description, setDescription] = useState("");
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
+    const [recommendationLoading, setRecommendationLoading] = useState(false);
 
 
     const handleChange = (event) => {
@@ -154,6 +155,70 @@ navigate("/results", {
         }
     };
 
+
+const handleRecommendations = async () => {
+    if (description.trim().length < 30) {
+        setError("Please describe your website idea in at least 30 characters.");
+        return;
+    }
+
+    if (description.trim().length > 10000) {
+        setError("Your description cannot exceed 10,000 characters.");
+        return;
+    }
+
+    setError("");
+    setRecommendationLoading(true);
+
+    try {
+        const response = await fetch(
+            `${import.meta.env.VITE_API_URL}/api/recommendations`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    project_description: description.trim(),
+                }),
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.detail || "Unable to generate recommendations."
+            );
+        }
+        // Clear features belonging to the previous project
+        localStorage.removeItem("briefready_submitted_recommendations");
+        localStorage.removeItem("briefready_selected_recommendations");
+
+        localStorage.setItem(
+            "briefready_original_project_description",
+            description.trim()
+        );
+
+    localStorage.setItem(
+        "briefready_latest_recommendations",
+        JSON.stringify(data.recommendations)
+    );
+
+    navigate("/features", {
+        state: {
+            description: description.trim(),
+            recommendations: data.recommendations,
+        },
+    });
+
+        } catch (err) {
+            console.error("Recommendation error:", err);
+            setError(err.message || "Something went wrong.");
+        } finally {
+            setRecommendationLoading(false);
+        }
+    };
 
     const resetForm = () => {
         setDescription("");
@@ -385,6 +450,28 @@ navigate("/results", {
                                     Clear
 
                                 </button>
+
+<button
+    type="button"
+    onClick={handleRecommendations}
+    disabled={loading || recommendationLoading}
+    className="flex flex-1 items-center justify-center gap-3 rounded-xl border border-cyan-400/30 bg-cyan-400/[0.08] px-6 py-4 font-semibold text-cyan-300 transition hover:border-cyan-400/60 hover:bg-cyan-400/[0.15] disabled:cursor-not-allowed disabled:opacity-50"
+>
+    {recommendationLoading ? (
+        <>
+            <span className="h-5 w-5 animate-spin rounded-full border-2 border-cyan-300/30 border-t-cyan-300" />
+            Generating Ideas...
+        </>
+    ) : (
+        <>
+            <Sparkles size={18} />
+            Check Recommendations
+        </>
+    )}
+</button>
+
+
+                                 
 
 
                             </div>
