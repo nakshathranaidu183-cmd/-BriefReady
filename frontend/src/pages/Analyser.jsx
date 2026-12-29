@@ -88,7 +88,10 @@ export default function Analyser() {
 
         try {
             
-            const response = await fetch(`${import.meta.env.VITE_API_URL}/api/analyse`, {
+            const API_URL = import.meta.env.VITE_API_URL.replace(/\/+$/, "");
+
+            const response = await fetch(`${API_URL}/api/analyse`, {
+
                 method: "POST",
 
                 headers: {
@@ -169,10 +172,10 @@ const handleRecommendations = async () => {
 
     setError("");
     setRecommendationLoading(true);
-
+    const API_URL = import.meta.env.VITE_API_URL.replace(/\/+$/, "");
     try {
         const response = await fetch(
-            `${import.meta.env.VITE_API_URL}/api/recommendations`,
+            `${API_URL}/api/recommendations`,
             {
                 method: "POST",
                 headers: {
